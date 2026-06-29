@@ -1,253 +1,61 @@
-# Premier Schools Exhibition (PSE) Landing Page
+# Premier Schools Exhibition Landing Page
 
-A production-ready, responsive landing page for Premier Schools Exhibition built with semantic HTML5, CSS3, and vanilla JavaScript.
+A responsive and accessible landing page for the Premier Schools Exhibition. The project showcases participating schools, exhibition highlights, and an enquiry form in a modern one-page experience built with semantic HTML, CSS, and vanilla JavaScript.
 
 ## Features
 
-- ✨ **Semantic HTML5** - Proper markup with ARIA labels and landmarks
-- 🎨 **Modern CSS3** - BEM naming conventions, CSS variables, responsive design
-- 🚀 **Vanilla JavaScript** - No dependencies, modular architecture
-- ♿ **WCAG 2.2 AA Compliant** - Full accessibility support
-- 📱 **Fully Responsive** - Desktop, tablet, and mobile optimized
-- 🌐 **Cross-Browser Support** - Chrome, Firefox, Safari, Edge (latest 2 versions)
-- 🎭 **Component-Based** - Modular, reusable components
-- ⚡ **Performance Optimized** - Lazy loading, minimal JavaScript, optimized assets
+- Responsive layout for desktop, tablet, and mobile
+- Accessible UI with keyboard navigation and ARIA support
+- Interactive hero slider and carousel sections
+- Participating schools marquee animation
+- Enquiry form with validation
+- No build tools or external dependencies required
 
-## Components
+## Tech Stack
 
-### 1. Hero Section
-- Dual-axis slider with auto-play
-- Previous/Next navigation buttons
-- Pagination dots
-- Swipe support on touch devices
-- Pause on hover/focus
-- Fully keyboard accessible
-
-### 2. Trust Section
-- Four trust metrics with icons
-- Hover effects and animations
-- Responsive grid layout
-
-### 3. Participating Schools Marquee
-- Infinite continuous scrolling marquee
-- Alternating row directions (left-to-right and right-to-left)
-- Pause on hover and keyboard focus
-- Smooth looping animation
-- Respects prefers-reduced-motion
-
-### 4. Choose the School
-- Desktop: 4-column grid layout
-- Mobile: Touch-enabled carousel
-- Swipe gestures support
-- Pagination dots
-- Accessible controls
-
-### 5. Exhibition Highlights
-- Multi-item carousel
-- 3 items per row (desktop), 2 (tablet), 1 (mobile)
-- Auto-play with pause on hover
-- Keyboard navigation
-- Full ARIA support
-
-### 6. Enquiry Form
-- Real-time validation
-- Accessible error messaging
-- Touch-friendly inputs
-- ARIA labels and descriptions
+- HTML5
+- CSS3
+- Vanilla JavaScript
 
 ## Project Structure
 
-```
+```text
 pse-landing-page/
 ├── index.html
 ├── assets/
 │   ├── css/
-│   │   ├── reset.css              # Browser reset styles
-│   │   ├── variables.css          # CSS custom properties
-│   │   ├── typography.css         # Font and text styles
-│   │   ├── layout.css             # Global layout and utilities
-│   │   ├── hero.css               # Hero section styles
-│   │   ├── trust-section.css      # Trust metrics styles
-│   │   ├── schools-marquee.css    # Marquee carousel styles
-│   │   ├── choose-school.css      # School cards styles
-│   │   ├── highlights-carousel.css # Highlights carousel styles
-│   │   ├── footer.css             # Footer styles
-│   │   └── responsive.css         # Responsive design utilities
 │   ├── js/
-│   │   ├── utilities.js           # Utility functions
-│   │   ├── form-validation.js     # Form validation module
-│   │   ├── hero-slider.js         # Hero slider component
-│   │   ├── marquee.js             # Marquee carousel component
-│   │   ├── choose-school.js       # Choose school component
-│   │   ├── highlights-carousel.js # Highlights carousel component
-│   │   ├── accessibility.js       # Accessibility features
-│   │   └── main.js                # Main initialization
 │   └── images/
-│       ├── pse-logo.svg
-│       ├── hero-slide-*.jpg
-│       ├── school-logo-*.png
-│       ├── school-card-*.jpg
-│       └── highlight-*.jpg
 ├── README.md
-└── .gitignore
+├── PROJECT-SUMMARY.md
+└── DELIVERABLES.md
 ```
 
 ## Getting Started
 
-### Prerequisites
+1. Clone or download this project.
+2. Open the folder in your browser.
+3. For the best experience, run a simple local server:
 
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-- Web server (for local development)
-- No build tools or dependencies required!
-
-### Installation
-
-1. Clone or download the repository:
-```bash
-git clone https://github.com/your-repo/pse-landing-page.git
-cd pse-landing-page
-```
-
-2. Start a local web server:
-
-**Using Python 3:**
 ```bash
 python -m http.server 8000
 ```
 
-**Using Python 2:**
-```bash
-python -m SimpleHTTPServer 8000
-```
+Then visit:
 
-**Using Node.js (http-server):**
-```bash
-npx http-server
-```
-
-**Using PHP:**
-```bash
-php -S localhost:8000
-```
-
-3. Open your browser and navigate to:
-```
+```text
 http://localhost:8000
 ```
 
-## Development
+## Customization
 
-### File Organization
+- Update page content directly in index.html.
+- Adjust colors and spacing in assets/css/variables.css.
+- Replace images in assets/images/ as needed.
 
-- **CSS**: Organized by component using BEM naming convention
-- **JavaScript**: Modular scripts with IIFE pattern
-- **Images**: Organized in `assets/images/` directory
+## Notes
 
-### CSS Variables
-
-All colors, spacing, and typography values are defined in `assets/css/variables.css`:
-
-```css
-:root {
-    --color-primary: #1a0a3d;
-    --color-secondary: #d4a574;
-    --spacing-lg: 1.5rem;
-    /* ... more variables ... */
-}
-```
-
-### JavaScript Modules
-
-Each component has its own module:
-
-- `Utils` - Common utility functions
-- `FormValidator` - Form validation logic
-- `HeroSlider` - Hero section slider
-- `Marquee` - Marquee carousel
-- `ChooseSchool` - School cards (grid/carousel)
-- `HighlightsCarousel` - Highlights carousel
-- `Accessibility` - WCAG 2.2 AA features
-
-## Accessibility Features
-
-### WCAG 2.2 AA Compliance
-
-- ✅ Semantic HTML landmarks (`<header>`, `<main>`, `<footer>`)
-- ✅ Skip-to-content link
-- ✅ Proper heading hierarchy
-- ✅ Keyboard navigation for all interactive elements
-- ✅ Screen reader support with ARIA labels
-- ✅ Visible focus indicators
-- ✅ Color contrast ratios meet standards
-- ✅ Respects `prefers-reduced-motion`
-- ✅ Live regions for dynamic content
-- ✅ Form validation messages with ARIA
-
-### Keyboard Navigation
-
-- **Tab**: Navigate through interactive elements
-- **Shift + Tab**: Navigate backwards
-- **Enter/Space**: Activate buttons and links
-- **Arrow Keys**: Navigate sliders and carousels
-- **Escape**: Close modals (if any)
-
-## Responsive Design
-
-### Breakpoints
-
-- **Mobile**: 0px - 639px
-- **Tablet**: 640px - 1023px
-- **Desktop**: 1024px+
-
-### Testing Responsive Design
-
-Use browser DevTools to test:
-1. Open DevTools (F12)
-2. Toggle Device Toolbar (Ctrl+Shift+M / Cmd+Shift+M)
-3. Test different device sizes
-
-## Browser Support
-
-- ✅ Chrome 90+
-- ✅ Firefox 88+
-- ✅ Safari 14+
-- ✅ Edge 90+
-- ✅ iOS Safari 12+
-- ✅ Android Chrome 90+
-
-## Performance Optimization
-
-### Implemented Optimizations
-
-- **Lazy Loading**: Images load on demand
-- **Minimal JavaScript**: No frameworks or heavy libraries
-- **CSS Variables**: Reduced redundancy
-- **Semantic HTML**: Better SEO and accessibility
-- **No inline styles**: All CSS in external files
-- **Debouncing/Throttling**: Event handlers optimized
-
-### Performance Checklist
-
-- [ ] Test with Google Lighthouse
-- [ ] Check Core Web Vitals
-- [ ] Verify image optimization
-- [ ] Test network throttling
-- [ ] Check bundle size
-
-## Validation
-
-### W3C HTML Validation
-
-Validate at [W3C Markup Validation Service](https://validator.w3.org/):
-1. Upload `index.html`
-2. Fix any errors
-3. Document results
-
-### W3C CSS Validation
-
-Validate at [W3C CSS Validation Service](https://jigsaw.w3.org/css-validator/):
-1. Upload CSS files
-2. Fix any errors
+This project is designed as a static landing page, so it can be hosted on any simple web server or deployed to GitHub Pages, Netlify, or Vercel.
 3. Document results
 
 ### Accessibility Testing
