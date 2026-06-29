@@ -1,0 +1,319 @@
+/**
+ * Responsive Styles
+ * Mobile-first responsive design utilities
+ */
+
+/* Media Query Breakpoints Reference:
+   sm: 640px   - Small screens (large phones)
+   md: 768px   - Tablets
+   lg: 1024px  - Small laptops
+   xl: 1280px  - Desktops
+   2xl: 1536px - Large desktops
+*/
+
+/* Small Screens (Mobile - max 639px) */
+@media (max-width: 639px) {
+    :root {
+        --font-size-5xl: 2rem;
+        --font-size-4xl: 1.75rem;
+        --font-size-3xl: 1.5rem;
+        --font-size-2xl: 1.25rem;
+        --spacing-3xl: 2rem;
+        --spacing-4xl: 3rem;
+    }
+
+    section {
+        padding: var(--spacing-2xl) 0;
+    }
+
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+
+    .section__title {
+        font-size: var(--font-size-3xl);
+        margin-bottom: var(--spacing-2xl);
+    }
+
+    .hidden-mobile {
+        display: none !important;
+    }
+}
+
+/* Medium Screens (Tablets - 640px to 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+    .hidden-tablet {
+        display: none !important;
+    }
+
+    .container {
+        padding: 0 var(--spacing-xl);
+    }
+}
+
+/* Large Screens (Desktops - 1024px and up) */
+@media (min-width: 1024px) {
+    .hidden-desktop {
+        display: none !important;
+    }
+}
+
+/* Extra Large Screens (1536px and up) */
+@media (min-width: 1536px) {
+    .container {
+        max-width: 1400px;
+    }
+
+    section {
+        padding: var(--spacing-4xl) 0;
+    }
+}
+
+/* Landscape Mode Adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;
+        padding: var(--spacing-lg) 0;
+    }
+
+    .hero__slider {
+        height: 300px;
+    }
+
+    section {
+        padding: var(--spacing-2xl) 0;
+    }
+}
+
+/* Touch Device Support */
+@media (hover: none) and (pointer: coarse) {
+    .btn,
+    .carousel__btn,
+    .slider__btn,
+    .pagination__dot,
+    .carousel__dot {
+        min-height: 48px;
+        min-width: 48px;
+    }
+
+    .school-card:hover {
+        transform: none;
+    }
+
+    .highlight-card:hover {
+        transform: none;
+    }
+}
+
+/* High DPI Screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header,
+    .footer,
+    .carousel__controls,
+    .slider__controls,
+    .carousel__pagination,
+    .slider__pagination,
+    .enquiry-form {
+        display: none !important;
+    }
+
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: black;
+        background: white;
+    }
+
+    section {
+        page-break-inside: avoid;
+    }
+
+    .school-card,
+    .highlight-card {
+        page-break-inside: avoid;
+    }
+
+    a {
+        text-decoration: none;
+        color: black;
+    }
+
+    img {
+        max-width: 100%;
+        page-break-inside: avoid;
+    }
+}
+
+/* Landscape - Tablets and larger */
+@media (max-width: 1023px) and (orientation: landscape) {
+    .hero__container {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-xl);
+        min-height: auto;
+    }
+
+    .hero__slider {
+        height: 300px;
+    }
+
+    .hero__form-wrapper {
+        grid-column: 1 / -1;
+        margin-top: var(--spacing-lg);
+    }
+}
+
+/* Foldable Devices Support */
+@media (screen-spanning: single-fold-vertical) {
+    .container {
+        max-width: calc(env(viewport-segment-width 0 0) + env(viewport-segment-width 1 0));
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (screen-spanning: single-fold-horizontal) {
+    section {
+        display: grid;
+        grid-template-rows: auto auto;
+        gap: env(viewport-segment-height 0 0);
+    }
+}
+
+/* Reduced Motion for better performance on older devices */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: more) {
+    .btn {
+        border-width: 2px;
+    }
+
+    .form__input,
+    .form__select {
+        border-width: 2px;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}
+
+/* Light/Dark Mode Specific */
+@media (prefers-color-scheme: light) {
+    :root {
+        --color-bg-primary: #ffffff;
+        --color-text-primary: #1f2937;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg-primary: #1f2937;
+        --color-text-primary: #f3f4f6;
+    }
+
+    .marquee__row::before,
+    .marquee__row::after {
+        background: linear-gradient(90deg, var(--color-bg-primary) 0%, transparent 100%);
+    }
+}
+
+/* Low Vision / High Magnification */
+@media (max-width: 320px) {
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+
+    .section__title {
+        font-size: var(--font-size-2xl);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    h1 {
+        font-size: var(--font-size-3xl);
+    }
+
+    .btn {
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+}
+
+/* iOS Safari Specific */
+@supports (-webkit-touch-callout: none) {
+    body {
+        /* Prevent zoom on input focus */
+        font-size: 16px;
+    }
+
+    .form__input,
+    .form__select {
+        font-size: 16px;
+    }
+
+    /* Prevent rubber band scroll */
+    body {
+        overscroll-behavior: none;
+    }
+}
+
+/* Android WebView Fixes */
+@-webkit-keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Grid support for older browsers */
+@supports not (display: grid) {
+    .schools-grid,
+    .trust__grid {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .schools-grid > *,
+    .trust__grid > * {
+        flex: 1 1 calc(25% - var(--spacing-lg));
+    }
+}
+
+/* Flex gap fallback for older browsers */
+@supports not (gap: var(--spacing-lg)) {
+    .flex {
+        margin: calc(-1 * var(--spacing-lg) / 2);
+    }
+
+    .flex > * {
+        margin: calc(var(--spacing-lg) / 2);
+    }
+}

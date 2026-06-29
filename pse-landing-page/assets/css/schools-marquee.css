@@ -1,0 +1,155 @@
+/**
+ * Schools Marquee Styles (BEM)
+ * Infinite continuous carousel
+ */
+
+.schools-section {
+    background-color: white;
+    padding: var(--spacing-3xl) 0;
+}
+
+.schools-marquee {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+    overflow: hidden;
+}
+
+/* Marquee Row */
+.marquee__row {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    height: 120px;
+    display: flex;
+    align-items: center;
+}
+
+/* Marquee Track */
+.marquee__track {
+    display: flex;
+    gap: var(--spacing-2xl);
+    animation: marquee-left 40s linear infinite;
+    width: fit-content;
+    will-change: transform;
+}
+
+.marquee__row--2 .marquee__track {
+    animation: marquee-right 40s linear infinite;
+}
+
+/* Marquee Items */
+.marquee__item {
+    flex-shrink: 0;
+    width: 180px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    transition: transform var(--transition-normal);
+}
+
+.marquee__item img {
+    max-width: 160px;
+    max-height: 70px;
+    object-fit: contain;
+    filter: grayscale(0%);
+    transition: filter var(--transition-normal);
+}
+
+.marquee__row:hover .marquee__track {
+    animation-play-state: paused;
+}
+
+.marquee__row:focus-within .marquee__track {
+    animation-play-state: paused;
+}
+
+/* Animations */
+@keyframes marquee-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marquee-right {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(50%);
+    }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+        animation: none !important;
+    }
+    
+    .marquee__item {
+        animation: none !important;
+    }
+}
+
+/* Responsive */
+@media (max-width: var(--breakpoint-md)) {
+    .marquee__row {
+        height: 100px;
+    }
+
+    .marquee__item {
+        width: 150px;
+        height: 60px;
+    }
+
+    .marquee__item img {
+        max-width: 130px;
+        max-height: 50px;
+    }
+}
+
+/* Gradient overlay for fade effect */
+.marquee__row::before,
+.marquee__row::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 50px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.marquee__row::before {
+    left: 0;
+    background: linear-gradient(90deg, white 0%, transparent 100%);
+}
+
+.marquee__row::after {
+    right: 0;
+    background: linear-gradient(270deg, white 0%, transparent 100%);
+}
+
+/* Mobile - single row scrolling */
+@media (max-width: var(--breakpoint-sm)) {
+    .marquee__row {
+        height: 80px;
+    }
+
+    .marquee__item {
+        width: 120px;
+        height: 50px;
+    }
+
+    .marquee__item img {
+        max-width: 100px;
+        max-height: 40px;
+    }
+}

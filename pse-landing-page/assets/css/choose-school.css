@@ -1,0 +1,213 @@
+/**
+ * Choose the School Section Styles (BEM)
+ * Grid on desktop, carousel on mobile
+ */
+
+.choose-school {
+    background-color: white;
+    padding: var(--spacing-3xl) 0;
+}
+
+/* Grid View (Desktop) */
+.schools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-2xl);
+}
+
+@media (max-width: var(--breakpoint-lg)) {
+    .schools-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: var(--breakpoint-md)) {
+    .schools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: var(--breakpoint-sm)) {
+    .schools-grid {
+        display: none;
+    }
+}
+
+/* Carousel View (Mobile) */
+.schools-carousel {
+    display: none;
+}
+
+@media (max-width: var(--breakpoint-sm)) {
+    .schools-carousel {
+        display: block;
+    }
+}
+
+.carousel__track {
+    display: flex;
+    gap: var(--spacing-lg);
+    overflow: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel__item {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+
+/* School Card */
+.school-card {
+    background-color: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.school-card:hover {
+    border-color: var(--color-secondary);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+/* School Card Image */
+.school-card__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--color-bg-tertiary);
+}
+
+.school-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+}
+
+.school-card:hover .school-card__image img {
+    transform: scale(1.08);
+}
+
+/* School Card Content */
+.school-card__content {
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.school-card__name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-primary);
+}
+
+.school-card__location {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.school-card__description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-lg);
+    flex-grow: 1;
+    line-height: var(--line-height-relaxed);
+}
+
+.school-card__link {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* Carousel Controls */
+.carousel__controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-2xl);
+}
+
+@media (min-width: var(--breakpoint-md)) {
+    .carousel__controls {
+        display: none;
+    }
+}
+
+.carousel__btn {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    color: white;
+    border: 2px solid var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    font-size: var(--font-size-lg);
+}
+
+.carousel__btn:hover,
+.carousel__btn:focus {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.carousel__btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Pagination */
+.carousel__pagination {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-2xl);
+}
+
+@media (min-width: var(--breakpoint-md)) {
+    .carousel__pagination {
+        display: none;
+    }
+}
+
+.carousel__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-border);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.carousel__dot:hover {
+    background-color: var(--color-secondary);
+}
+
+.carousel__dot.active {
+    background-color: var(--color-primary);
+    width: 28px;
+    border-radius: var(--radius-full);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .school-card,
+    .school-card__image img,
+    .carousel__btn,
+    .carousel__dot {
+        transition: none;
+    }
+}

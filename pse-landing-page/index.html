@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premier Schools Exhibition - Discover Gurugram's Top 30+ Schools">
+    <meta name="theme-color" content="#1a0a3d">
+    <title>Premier Schools Exhibition - Top 30+ Schools in Gurugram</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/hero.css">
+    <link rel="stylesheet" href="assets/css/trust-section.css">
+    <link rel="stylesheet" href="assets/css/schools-marquee.css">
+    <link rel="stylesheet" href="assets/css/choose-school.css">
+    <link rel="stylesheet" href="assets/css/highlights-carousel.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__wrapper">
+                <div class="header__logo">
+                    <img src="assets/images/pse-logo.svg" alt="Premier Schools Exhibition Logo" class="logo__image">
+                </div>
+                <nav class="header__nav" aria-label="Main navigation">
+                    <ul class="nav__list">
+                        <li class="nav__item">
+                            <a href="#participating-schools" class="nav__link">Schools</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#choose-school" class="nav__link">Choose School</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#highlights" class="nav__link">Highlights</a>
+                        </li>
+                    </ul>
+                </nav>
+                <button class="btn btn--primary header__cta" aria-label="Register for Premier Schools Exhibition">
+                    Register Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" aria-label="Hero section with event showcase">
+            <div class="hero__container">
+                <!-- Hero Slider -->
+                <div class="hero__slider-wrapper">
+                    <div class="hero__content">
+                        <h1 class="hero__title">Discover Gurugram's Top 30+ Schools</h1>
+                        <p class="hero__subtitle">All in one place</p>
+                        <div class="hero__event-info">
+                            <p class="event-info__location">Apparel House, 2-3 August 2025</p>
+                            <p class="event-info__address">Sec 44, Gurugram</p>
+                            <p class="event-info__time">Sat-Sun | 10AM - 6PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Dual-axis Slider -->
+                    <div class="hero__slider" role="region" aria-label="Hero image carousel" aria-live="polite">
+                        <div class="slider__track" id="hero-slider-track">
+                            <!-- Slider items will be dynamically populated -->
+                            <div class="slider__item">
+                                <img src="assets/images/hero-slide-1.jpg" alt="Student at exhibition" loading="lazy">
+                            </div>
+                            <div class="slider__item">
+                                <img src="assets/images/hero-slide-2.jpg" alt="Student learning activity" loading="lazy">
+                            </div>
+                            <div class="slider__item">
+                                <img src="assets/images/hero-slide-3.jpg" alt="Student outdoor activity" loading="lazy">
+                            </div>
+                            <div class="slider__item">
+                                <img src="assets/images/hero-slide-4.jpg" alt="Student sports activity" loading="lazy">
+                            </div>
+                        </div>
+
+                        <!-- Slider Controls -->
+                        <div class="slider__controls">
+                            <button class="slider__btn slider__btn--prev" aria-label="Previous hero slide" aria-controls="hero-slider-track">
+                                <span aria-hidden="true">❮</span>
+                            </button>
+                            <button class="slider__btn slider__btn--next" aria-label="Next hero slide" aria-controls="hero-slider-track">
+                                <span aria-hidden="true">❯</span>
+                            </button>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="slider__pagination" role="tablist" aria-label="Hero slide selection">
+                            <!-- Dots will be dynamically populated -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enquire Now Form -->
+                <aside class="hero__form-wrapper">
+                    <div class="enquiry-form">
+                        <h2 class="enquiry-form__title">Enquire Now</h2>
+                        <form class="enquiry-form__form" id="enquiry-form" method="POST" novalidate>
+                            <div class="form__group">
+                                <label for="parent-name" class="form__label">Parent's Name</label>
+                                <input 
+                                    type="text" 
+                                    id="parent-name" 
+                                    name="parent-name" 
+                                    class="form__input" 
+                                    required
+                                    aria-required="true"
+                                >
+                                <span class="form__error" id="parent-name-error"></span>
+                            </div>
+
+                            <div class="form__group">
+                                <label for="phone-number" class="form__label">Phone Number</label>
+                                <input 
+                                    type="tel" 
+                                    id="phone-number" 
+                                    name="phone-number" 
+                                    class="form__input" 
+                                    required
+                                    aria-required="true"
+                                    pattern="[0-9\-\+\(\) ]*"
+                                >
+                                <span class="form__error" id="phone-number-error"></span>
+                            </div>
+
+                            <div class="form__group">
+                                <label for="grade-select" class="form__label">Which grade are you looking for?</label>
+                                <select 
+                                    id="grade-select" 
+                                    name="grade" 
+                                    class="form__select" 
+                                    required
+                                    aria-required="true"
+                                >
+                                    <option value="">Select a grade</option>
+                                    <option value="playgroup">Playgroup</option>
+                                    <option value="nursery">Nursery</option>
+                                    <option value="kg">KG</option>
+                                    <option value="1-5">Class 1-5</option>
+                                    <option value="6-8">Class 6-8</option>
+                                    <option value="9-10">Class 9-10</option>
+                                    <option value="11-12">Class 11-12</option>
+                                </select>
+                                <span class="form__error" id="grade-error"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn--submit enquiry-form__submit" aria-label="Submit enquiry form">
+                                Submit
+                            </button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <section class="trust-section" aria-label="Trust metrics">
+            <div class="container">
+                <div class="trust__grid">
+                    <div class="trust__item">
+                        <div class="trust__icon" aria-hidden="true"></div>
+                        <p class="trust__stat">Trusted by</p>
+                        <p class="trust__number">1 Million+</p>
+                        <p class="trust__label">Parents</p>
+                    </div>
+                    <div class="trust__item">
+                        <div class="trust__icon" aria-hidden="true"></div>
+                        <p class="trust__stat">22+</p>
+                        <p class="trust__number">Years</p>
+                        <p class="trust__label">of Legacy</p>
+                    </div>
+                    <div class="trust__item">
+                        <div class="trust__icon" aria-hidden="true"></div>
+                        <p class="trust__stat">500+</p>
+                        <p class="trust__number">Participating</p>
+                        <p class="trust__label">Schools</p>
+                    </div>
+                    <div class="trust__item">
+                        <div class="trust__icon" aria-hidden="true"></div>
+                        <p class="trust__stat">17</p>
+                        <p class="trust__number">Cities Across</p>
+                        <p class="trust__label">the Globe</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Participating Schools Section -->
+        <section class="schools-section" id="participating-schools" aria-label="Participating schools">
+            <div class="container">
+                <h2 class="section__title">Participating Schools</h2>
+                
+                <div class="schools-marquee" role="region" aria-label="School logos carousel" aria-live="polite">
+                    <!-- Row 1: Left to Right -->
+                    <div class="marquee__row marquee__row--1" data-direction="ltr">
+                        <div class="marquee__track">
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-1.png" alt="Harrow Gurugram" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-2.png" alt="Shrewabury International School" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-3.png" alt="King's College India" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-4.png" alt="Heritage School" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-5.png" alt="DLF Public School" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-6.png" alt="St. Mark's School" loading="lazy">
+                            </div>
+                            <!-- Clone for seamless loop -->
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-1.png" alt="Harrow Gurugram" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-2.png" alt="Shrewabury International School" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Right to Left -->
+                    <div class="marquee__row marquee__row--2" data-direction="rtl">
+                        <div class="marquee__track">
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-7.png" alt="Ambience School" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-8.png" alt="GEAR School" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-9.png" alt="Innovative School" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-10.png" alt="Apogee School" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-11.png" alt="Mount Litera" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-12.png" alt="Beacon School" loading="lazy">
+                            </div>
+                            <!-- Clone for seamless loop -->
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-7.png" alt="Ambience School" loading="lazy">
+                            </div>
+                            <div class="marquee__item">
+                                <img src="assets/images/school-logo-8.png" alt="GEAR School" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Choose the School Section -->
+        <section class="choose-school" id="choose-school" aria-label="Choose your school">
+            <div class="container">
+                <h2 class="section__title">Choose the School</h2>
+                
+                <!-- Desktop Grid View -->
+                <div class="schools-grid" id="schools-grid-desktop" role="region" aria-label="Schools grid">
+                    <article class="school-card">
+                        <div class="school-card__image">
+                            <img src="assets/images/school-card-1.jpg" alt="Harrow Gurugram" loading="lazy">
+                        </div>
+                        <div class="school-card__content">
+                            <h3 class="school-card__name">Harrow Gurugram</h3>
+                            <p class="school-card__location">Gurugram, India</p>
+                            <p class="school-card__description">Premium international school offering world-class education with state-of-the-art facilities.</p>
+                            <a href="#" class="btn btn--secondary btn--small" aria-label="Learn more about Harrow Gurugram">Learn More</a>
+                        </div>
+                    </article>
+
+                    <article class="school-card">
+                        <div class="school-card__image">
+                            <img src="assets/images/school-card-2.jpg" alt="Shrewabury International School" loading="lazy">
+                        </div>
+                        <div class="school-card__content">
+                            <h3 class="school-card__name">Shrewabury International</h3>
+                            <p class="school-card__location">Gurugram, India</p>
+                            <p class="school-card__description">Providing holistic education combining academics, sports, and extracurricular activities.</p>
+                            <a href="#" class="btn btn--secondary btn--small" aria-label="Learn more about Shrewabury International">Learn More</a>
+                        </div>
+                    </article>
+
+                    <article class="school-card">
+                        <div class="school-card__image">
+                            <img src="assets/images/school-card-3.jpg" alt="King's College India" loading="lazy">
+                        </div>
+                        <div class="school-card__content">
+                            <h3 class="school-card__name">King's College India</h3>
+                            <p class="school-card__location">Gurugram, India</p>
+                            <p class="school-card__description">Excellence in education with focus on character development and innovation.</p>
+                            <a href="#" class="btn btn--secondary btn--small" aria-label="Learn more about King's College India">Learn More</a>
+                        </div>
+                    </article>
+
+                    <article class="school-card">
+                        <div class="school-card__image">
+                            <img src="assets/images/school-card-4.jpg" alt="Heritage School" loading="lazy">
+                        </div>
+                        <div class="school-card__content">
+                            <h3 class="school-card__name">Heritage School</h3>
+                            <p class="school-card__location">Gurugram, India</p>
+                            <p class="school-card__description">Nurturing young minds with a blend of Indian values and global education standards.</p>
+                            <a href="#" class="btn btn--secondary btn--small" aria-label="Learn more about Heritage School">Learn More</a>
+                        </div>
+                    </article>
+
+                    <article class="school-card">
+                        <div class="school-card__image">
+                            <img src="assets/images/school-card-5.jpg" alt="DLF Public School" loading="lazy">
+                        </div>
+                        <div class="school-card__content">
+                            <h3 class="school-card__name">DLF Public School</h3>
+                            <p class="school-card__location">Gurugram, India</p>
+                            <p class="school-card__description">Building tomorrow's leaders through comprehensive educational programs and mentoring.</p>
+                            <a href="#" class="btn btn--secondary btn--small" aria-label="Learn more about DLF Public School">Learn More</a>
+                        </div>
+                    </article>
+
+                    <article class="school-card">
+                        <div class="school-card__image">
+                            <img src="assets/images/school-card-6.jpg" alt="St. Mark's School" loading="lazy">
+                        </div>
+                        <div class="school-card__content">
+                            <h3 class="school-card__name">St. Mark's School</h3>
+                            <p class="school-card__location">Gurugram, India</p>
+                            <p class="school-card__description">Committed to fostering academic excellence and moral integrity in students.</p>
+                            <a href="#" class="btn btn--secondary btn--small" aria-label="Learn more about St. Mark's School">Learn More</a>
+                        </div>
+                    </article>
+
+                    <article class="school-card">
+                        <div class="school-card__image">
+                            <img src="assets/images/school-card-7.jpg" alt="Ambience School" loading="lazy">
+                        </div>
+                        <div class="school-card__content">
+                            <h3 class="school-card__name">Ambience School</h3>
+                            <p class="school-card__location">Gurugram, India</p>
+                            <p class="school-card__description">Providing child-centric education with emphasis on experiential learning and creativity.</p>
+                            <a href="#" class="btn btn--secondary btn--small" aria-label="Learn more about Ambience School">Learn More</a>
+                        </div>
+                    </article>
+
+                    <article class="school-card">
+                        <div class="school-card__image">
+                            <img src="assets/images/school-card-8.jpg" alt="GEAR School" loading="lazy">
+                        </div>
+                        <div class="school-card__content">
+                            <h3 class="school-card__name">GEAR School</h3>
+                            <p class="school-card__location">Gurugram, India</p>
+                            <p class="school-card__description">Delivering innovative education through technology integration and student engagement.</p>
+                            <a href="#" class="btn btn--secondary btn--small" aria-label="Learn more about GEAR School">Learn More</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Mobile Carousel View -->
+                <div class="schools-carousel" id="schools-carousel-mobile" role="region" aria-label="Schools carousel for mobile">
+                    <div class="carousel__track" id="schools-carousel-track">
+                        <!-- Cards will be inserted via JavaScript for mobile -->
+                    </div>
+                    <div class="carousel__controls">
+                        <button class="carousel__btn carousel__btn--prev" aria-label="Previous school" aria-controls="schools-carousel-track">
+                            <span aria-hidden="true">❮</span>
+                        </button>
+                        <button class="carousel__btn carousel__btn--next" aria-label="Next school" aria-controls="schools-carousel-track">
+                            <span aria-hidden="true">❯</span>
+                        </button>
+                    </div>
+                    <div class="carousel__pagination" role="tablist" aria-label="School selection">
+                        <!-- Pagination dots will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exhibition Highlights Section -->
+        <section class="highlights-section" id="highlights" aria-label="Exhibition highlights">
+            <div class="container">
+                <h2 class="section__title">Exhibition Highlights</h2>
+                
+                <div class="highlights-carousel" role="region" aria-label="Highlights carousel" aria-live="polite">
+                    <div class="carousel__track" id="highlights-carousel-track">
+                        <article class="highlight-card">
+                            <div class="highlight-card__image">
+                                <img src="assets/images/highlight-1.jpg" alt="Campus tour experience" loading="lazy">
+                            </div>
+                            <div class="highlight-card__content">
+                                <h3 class="highlight-card__title">Campus Tours</h3>
+                                <p class="highlight-card__description">Take virtual and guided tours of our premium school campuses with modern infrastructure and green spaces.</p>
+                            </div>
+                        </article>
+
+                        <article class="highlight-card">
+                            <div class="highlight-card__image">
+                                <img src="assets/images/highlight-2.jpg" alt="Student activities showcase" loading="lazy">
+                            </div>
+                            <div class="highlight-card__content">
+                                <h3 class="highlight-card__title">Student Activities</h3>
+                                <p class="highlight-card__description">Discover diverse extracurricular programs including sports, arts, music, and STEM activities.</p>
+                            </div>
+                        </article>
+
+                        <article class="highlight-card">
+                            <div class="highlight-card__image">
+                                <img src="assets/images/highlight-3.jpg" alt="Faculty interaction" loading="lazy">
+                            </div>
+                            <div class="highlight-card__content">
+                                <h3 class="highlight-card__title">Meet Our Faculty</h3>
+                                <p class="highlight-card__description">Interact with experienced educators who are passionate about shaping young minds.</p>
+                            </div>
+                        </article>
+
+                        <article class="highlight-card">
+                            <div class="highlight-card__image">
+                                <img src="assets/images/highlight-4.jpg" alt="Technology learning labs" loading="lazy">
+                            </div>
+                            <div class="highlight-card__content">
+                                <h3 class="highlight-card__title">Tech Labs</h3>
+                                <p class="highlight-card__description">Experience cutting-edge learning facilities with computer labs, robotics centers, and innovation hubs.</p>
+                            </div>
+                        </article>
+
+                        <article class="highlight-card">
+                            <div class="highlight-card__image">
+                                <img src="assets/images/highlight-5.jpg" alt="Admission process information" loading="lazy">
+                            </div>
+                            <div class="highlight-card__content">
+                                <h3 class="highlight-card__title">Admissions Info</h3>
+                                <p class="highlight-card__description">Get detailed information about admission procedures, requirements, and scholarship opportunities.</p>
+                            </div>
+                        </article>
+
+                        <article class="highlight-card">
+                            <div class="highlight-card__image">
+                                <img src="assets/images/highlight-6.jpg" alt="Alumni success stories" loading="lazy">
+                            </div>
+                            <div class="highlight-card__content">
+                                <h3 class="highlight-card__title">Alumni Success</h3>
+                                <p class="highlight-card__description">Learn about our alumni's remarkable achievements and career success stories from around the world.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Carousel Controls -->
+                    <div class="carousel__controls">
+                        <button class="carousel__btn carousel__btn--prev" aria-label="Previous highlight" aria-controls="highlights-carousel-track">
+                            <span aria-hidden="true">❮</span>
+                        </button>
+                        <button class="carousel__btn carousel__btn--next" aria-label="Next highlight" aria-controls="highlights-carousel-track">
+                            <span aria-hidden="true">❯</span>
+                        </button>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="carousel__pagination" role="tablist" aria-label="Highlight selection">
+                        <!-- Dots will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__wrapper">
+                <div class="footer__section">
+                    <h3 class="footer__title">About PSE</h3>
+                    <p class="footer__text">Premier Schools Exhibition brings together India's top 30+ schools to help parents find the perfect educational institution for their children.</p>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__title">Quick Links</h3>
+                    <ul class="footer__list">
+                        <li><a href="#participating-schools" class="footer__link">Schools</a></li>
+                        <li><a href="#choose-school" class="footer__link">Choose School</a></li>
+                        <li><a href="#highlights" class="footer__link">Highlights</a></li>
+                        <li><a href="#" class="footer__link">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__title">Contact</h3>
+                    <p class="footer__text">Email: <a href="mailto:info@pse.edu" class="footer__link">info@pse.edu</a></p>
+                    <p class="footer__text">Phone: <a href="tel:+919876543210" class="footer__link">+91 9876 543 210</a></p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2025 Premier Schools Exhibition. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/utilities.js" defer></script>
+    <script src="assets/js/hero-slider.js" defer></script>
+    <script src="assets/js/marquee.js" defer></script>
+    <script src="assets/js/choose-school.js" defer></script>
+    <script src="assets/js/highlights-carousel.js" defer></script>
+    <script src="assets/js/form-validation.js" defer></script>
+    <script src="assets/js/accessibility.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+</body>
+</html>
